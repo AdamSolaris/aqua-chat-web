@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Демо: виджет чата на сайте</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1b1f24; background: #fff; }
+      header { background: #0b5cad; color: #fff; padding: 18px 24px; font-weight: 700; font-size: 20px; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px; }
+      .hero { height: 220px; border-radius: 16px; background: linear-gradient(135deg, #cfe6ff, #eaf4ff); display: grid; place-items: center; color: #0b5cad; font-size: 22px; font-weight: 600; }
+      fieldset { border: 1px solid #d0d7de; border-radius: 12px; margin: 24px 0; padding: 12px 16px 16px; }
+      legend { padding: 0 6px; color: #6a737d; font-size: 14px; }
+      label { display: inline-flex; gap: 6px; margin-right: 16px; align-items: center; }
+      textarea { width: 100%; min-height: 70px; font: 13px/1.4 ui-monospace, monospace; box-sizing: border-box; }
+      button.act { margin-top: 8px; padding: 8px 14px; border-radius: 8px; border: 1px solid #0b5cad; background: #0b5cad; color: #fff; cursor: pointer; }
+      .muted { color: #6a737d; font-size: 14px; }
+      .warn { color: #c62828; }
+      p.card { height: 120px; border-radius: 12px; background: #f4f5f7; }
+    </style>
+  </head>
+  <body>
+    <header>Демо-сайт доставки воды</header>
+    <main>
+      <div class="hero">Так виджет выглядит на странице сайта — кнопка справа внизу</div>
+      <p id="nokey" class="warn" hidden>В адресе нет ключа канала: откройте ссылку вида <code>demo.html#key=ck_…</code></p>
+      <fieldset>
+        <legend>Тема окна</legend>
+        <label><input type="radio" name="theme" value="light" /> светлая</label>
+        <label><input type="radio" name="theme" value="dark" /> тёмная</label>
+        <label><input type="radio" name="theme" value="auto" /> как в системе</label>
+      </fieldset>
+      <fieldset>
+        <legend>Вошедший клиент (песочница)</legend>
+        <p class="muted">Без токена чат говорит с гостем. Чтобы проверить клиента, вставьте тестовый токен
+          (<code>POST /partner/v1/test-tokens</code>, см. sandbox.md) и нажмите «Применить». Токен хранится только в этой вкладке.</p>
+        <textarea id="token" placeholder="eyJhbGciOiJFUzI1NiIs…"></textarea>
+        <button class="act" id="apply" type="button">Применить</button>
+        <button class="act" id="guest" type="button">Сбросить — гость</button>
+      </fieldset>
+      <p class="card"></p>
+      <p class="card"></p>
+    </main>
+    <script src="./demo.js"></script>
+  </body>
+</html>
